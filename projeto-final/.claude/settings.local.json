@@ -4,7 +4,9 @@
       "Bash(ls \"c:/01 - Alexandre/Pós Graduação/html-css/\")",
       "Read(//c/01 - Alexandre/Pós Graduação/html-css/**)",
       "Bash(git --version)",
-      "Bash(git -C \"c:/01 - Alexandre/Pós Graduação/html-css\" status)"
+      "Bash(git -C \"c:/01 - Alexandre/Pós Graduação/html-css\" status)",
+      "Bash(gh --version)",
+      "Bash(gh auth *)"
     ],
     "additionalDirectories": [
       "c:\\01 - Alexandre\\Pós Graduação\\html-css"
