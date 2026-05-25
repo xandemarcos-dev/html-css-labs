@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Box Model do CSS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>O Box Model do CSS</h1>
+    <p class="subtitulo">
+      Todo elemento HTML é uma caixa retangular composta por quatro camadas:
+      <strong>conteúdo</strong>, <strong>padding</strong>, <strong>borda</strong> e <strong>margem</strong>.
+    </p>
+  </header>
+
+  <main>
+    <!-- Demonstração visual: cada camada do box model fica visível -->
+    <section class="demo">
+      <div class="caixa-margin">
+        <span class="rotulo">margin (margem)</span>
+        <div class="caixa-border">
+          <span class="rotulo">border (borda)</span>
+          <div class="caixa-padding">
+            <span class="rotulo">padding (preenchimento)</span>
+            <div class="caixa-content">
+              content (conteúdo)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Legenda explicando cada camada -->
+    <section class="legenda">
+      <h2>Camadas do Box Model</h2>
+      <ul>
+        <li><span class="cor cor-content"></span>
+          <strong>Content</strong> &mdash; a área onde o texto e as imagens aparecem.</li>
+        <li><span class="cor cor-padding"></span>
+          <strong>Padding</strong> &mdash; o espaço interno entre o conteúdo e a borda.</li>
+        <li><span class="cor cor-border"></span>
+          <strong>Border</strong> &mdash; a linha que envolve o padding e o conteúdo.</li>
+        <li><span class="cor cor-margin"></span>
+          <strong>Margin</strong> &mdash; o espaço externo que separa o elemento dos vizinhos.</li>
+      </ul>
+    </section>
+
+    <!-- Elemento real para inspecionar no DevTools -->
+    <section class="exemplo-real">
+      <h2>Exemplo prático</h2>
+      <p>O cartão abaixo é um elemento real. Abra o DevTools (F12) e inspecione-o
+         para ver o Box Model destacado pelo navegador.</p>
+      <div class="cartao">
+        Este cartão tem <code>width: 240px</code>, <code>padding: 20px</code>,
+        <code>border: 4px</code> e <code>margin: 30px</code>.
+      </div>
+    </section>
+    <!-- O problema clássico da caixa de 100% que estoura ao receber padding -->
+    <section class="exemplo-real problema">
+      <h2>O problema clássico da caixa de 100%</h2>
+      <p>Com o <code>box-sizing</code> padrão (<code>content-box</code>), o
+         <code>padding</code> e a <code>border</code> são <strong>somados</strong>
+         à largura declarada. Uma caixa com <code>width: 100%</code> que recebe
+         padding e borda passa a medir mais que 100% e estoura o container,
+         quebrando o layout.</p>
+
+      <h3 class="titulo-erro">Estoura &mdash; <code>box-sizing: content-box</code></h3>
+      <p class="conta">100% &nbsp;+&nbsp; padding 30px (×2) &nbsp;+&nbsp; border 6px (×2)
+         &nbsp;=&nbsp; <strong>100% + 72px</strong></p>
+      <div class="container-demo">
+        <div class="caixa-estoura">
+          width: 100% &mdash; mais larga que o container (role para o lado &rarr;)
+        </div>
+      </div>
+
+      <h3 class="titulo-ok">Resolvido &mdash; <code>box-sizing: border-box</code></h3>
+      <p class="conta">O padding e a borda passam a ser incluídos
+         <em>dentro</em> dos 100%.</p>
+      <div class="container-demo">
+        <div class="caixa-ok">
+          width: 100% &mdash; encaixa perfeitamente no container
+        </div>
+      </div>
+    </section>
+
+    <!-- Truque do margin: auto para centralizar horizontalmente -->
+    <section class="exemplo-real">
+      <h2>Truque do <code>margin: auto</code></h2>
+      <p>Em um elemento <strong>block</strong> com <code>width</code> definido,
+         o navegador divide o espaço horizontal restante igualmente entre as
+         margens automáticas &mdash; centralizando o elemento. Sem largura
+         explícita ou em um elemento inline, o truque não funciona.</p>
+
+      <div class="centralizada">margin: 0 auto</div>
+    </section>
+
+    <!-- Diferença entre display: block e display: inline-block -->
+    <section class="exemplo-real">
+      <h2><code>display: block</code> vs <code>inline-block</code></h2>
+      <p><strong>block</strong> ocupa toda a largura disponível e força quebra
+         de linha. <strong>inline-block</strong> fica em linha (lado a lado),
+         mas continua respeitando <code>width</code>, <code>height</code> e
+         paddings/margens verticais &mdash; o melhor dos dois mundos.</p>
+
+      <h3>display: block</h3>
+      <div class="bloco-block">A</div>
+      <div class="bloco-block">B</div>
+      <div class="bloco-block">C</div>
+
+      <h3>display: inline-block</h3>
+      <div class="bloco-inline">A</div>
+      <div class="bloco-inline">B</div>
+      <div class="bloco-inline">C</div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Página de exemplo &mdash; Box Model do CSS</p>
+  </footer>
+</body>
+</html>

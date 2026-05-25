@@ -1,0 +1,239 @@
+/* Importação da Google Font.
+   Regra @import deve obrigatoriamente vir antes de qualquer outra
+   declaração de estilo para ser considerada válida pelo W3C. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+
+/* =====================================================================
+   SEÇÃO 1 — RESET E CUSTOM PROPERTIES
+   ---------------------------------------------------------------------
+   Normaliza o modelo de caixa e centraliza todos os "valores mágicos"
+   do projeto em variáveis CSS, garantindo o princípio DRY: alterar
+   uma cor ou espaçamento aqui propaga a mudança por todo o documento.
+===================================================================== */
+
+/* Seletor universal + pseudo-elementos: o box-sizing border-box faz
+   com que padding e border sejam incluídos na largura/altura total. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* :root representa o elemento <html>. Variáveis aqui declaradas têm
+   escopo global e são herdadas por todos os descendentes. */
+:root {
+  /* Cores das variantes */
+  --cor-primaria: #4f46e5;   /* indigo — ação principal            */
+  --cor-alerta:   #ef4444;   /* vermelho — ação de atenção         */
+  --cor-outline:  #4f46e5;   /* contorno e texto do botão outline  */
+  --cor-download: #0d9488;   /* teal — botão de download           */
+
+  /* Cores de base da página */
+  --cor-texto: #1e293b;      /* texto padrão (slate escuro)        */
+  --cor-fundo: #f1f5f9;      /* fundo suave (slate claro)          */
+
+  /* Tokens de layout reutilizáveis */
+  --radius-padrao:    10px;
+  --padding-padrao:   0.85rem 1.75rem;
+  --transicao-padrao: all 0.25s ease;
+}
+
+
+/* =====================================================================
+   SEÇÃO 2 — ESTILOS DO BODY
+   ---------------------------------------------------------------------
+   Define a tipografia base, herda a cor de texto da variável global
+   e usa Flexbox para centralizar o conteúdo na vertical e horizontal.
+===================================================================== */
+
+body {
+  /* Font stack: Inter como primária, com fallback do sistema */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont,
+               'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Cor de texto herdada da custom property definida no :root */
+  color: var(--cor-texto);
+
+  /* Fundo suave com leve gradiente para um acabamento profissional */
+  background-color: var(--cor-fundo);
+  background-image: radial-gradient(circle at 50% 0%,
+                      #ffffff 0%, var(--cor-fundo) 60%);
+
+  margin: 0;
+  min-height: 100vh;
+
+  /* Flexbox: centraliza o conteúdo nos dois eixos */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* =====================================================================
+   SEÇÃO 3 — CLASSE BASE .btn
+   ---------------------------------------------------------------------
+   Concentra TODAS as propriedades comuns a qualquer botão. As variantes
+   (Seção 4) apenas sobrescrevem o que realmente muda — núcleo do DRY.
+===================================================================== */
+
+.btn {
+  /* Espaçamento interno via variável */
+  padding: var(--padding-padrao);
+
+  /* Cantos arredondados via variável */
+  border-radius: var(--radius-padrao);
+
+  /* Indica interatividade ao usuário */
+  cursor: pointer;
+
+  /* Tipografia do rótulo */
+  font-family: inherit;          /* herda a fonte do body            */
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+
+  /* Transição suave para todas as mudanças de estado */
+  transition: var(--transicao-padrao);
+
+  /* Remove a borda padrão do <button> */
+  border: none;
+
+  /* inline-flex permite alinhar texto e futuros ícones internamente */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Remove o sublinhado quando o botão é o elemento <a> (outline) */
+  text-decoration: none;
+
+  /* Garante altura consistente entre <button> e <a> */
+  line-height: 1.2;
+}
+
+
+/* =====================================================================
+   SEÇÃO 4 — VARIANTES
+   ---------------------------------------------------------------------
+   Cada variante declara APENAS as propriedades que diferem da base,
+   evitando qualquer repetição de código.
+===================================================================== */
+
+/* Variante primária: fundo sólido na cor primária */
+.btn-primary {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+}
+
+/* Variante de alerta: fundo sólido na cor de alerta */
+.btn-alert {
+  background-color: var(--cor-alerta);
+  color: #ffffff;
+}
+
+/* Variante outline: fundo transparente, borda sólida e texto colorido */
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid var(--cor-outline);
+  color: var(--cor-outline);
+}
+
+
+/* =====================================================================
+   SEÇÃO 5 — SELETOR :not() PARA BOTÕES ATIVOS
+   ---------------------------------------------------------------------
+   A pseudo-classe :not() seleciona elementos que NÃO correspondem ao
+   seletor passado. Aqui, ".btn:not(.btn-disabled)" aplica a sombra a
+   todo botão que NÃO possua a classe .btn-disabled — ou seja, somente
+   aos botões ativos, sem precisar de uma classe extra para isso.
+===================================================================== */
+
+.btn:not(.btn-disabled) {
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+}
+
+
+/* =====================================================================
+   SEÇÃO 6 — ESTADOS HOVER (apenas botões NÃO desabilitados)
+   ---------------------------------------------------------------------
+   Combina :not() com a pseudo-classe :hover. O efeito visual só é
+   disparado quando o cursor passa sobre um botão que NÃO esteja
+   desabilitado, preservando a coerência da interface.
+===================================================================== */
+
+.btn:not(.btn-disabled):hover {
+  /* brightness(0.9) escurece levemente o botão */
+  filter: brightness(0.9);
+
+  /* scale(1.02) cria uma sutil sensação de "elevação" */
+  transform: scale(1.02);
+}
+
+/* :focus-visible — destaque de acessibilidade para navegação via
+   teclado, exibido apenas em botões ativos. */
+.btn:not(.btn-disabled):focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.45);
+  outline-offset: 3px;
+}
+
+
+/* =====================================================================
+   SEÇÃO 7 — COMBINADOR DE IRMÃO ADJACENTE
+   ---------------------------------------------------------------------
+   O combinador "+" seleciona um elemento que vem IMEDIATAMENTE depois
+   de outro, sendo ambos irmãos (mesmo elemento-pai). ".btn + .btn"
+   atinge todo .btn precedido por outro .btn — assim o primeiro botão
+   não recebe margem, mas todos os seguintes ficam espaçados entre si.
+===================================================================== */
+
+.btn + .btn {
+  margin-left: 10px;
+}
+
+
+/* =====================================================================
+   SEÇÃO 8 — BOTÃO DOWNLOAD COM PSEUDO-ELEMENTO
+   ---------------------------------------------------------------------
+   Demonstra o pseudo-elemento ::after, que cria um conteúdo gerado
+   "virtual" após o conteúdo do elemento — sem alterar o HTML.
+===================================================================== */
+
+/* Estilo base diferenciado: cor teal exclusiva do download */
+.btn-download {
+  background-color: var(--cor-download);
+  color: #ffffff;
+}
+
+/* Pseudo-elemento oculto por padrão: content vazio e display none */
+.btn-download::after {
+  content: "";
+  display: none;
+  opacity: 0;
+  /* transition prepara a suavização do estado de hover */
+  transition: var(--transicao-padrao);
+}
+
+/* No hover, o pseudo-elemento ganha o ícone de seta e torna-se visível.
+   A combinação :hover::after aplica o estilo ao ::after apenas
+   enquanto o botão estiver sob o cursor. */
+.btn-download:hover::after {
+  content: "↓";
+  display: inline;
+  opacity: 1;
+  margin-left: 8px;
+}
+
+
+/* =====================================================================
+   SEÇÃO 9 — ESTADO DESABILITADO
+   ---------------------------------------------------------------------
+   O modificador .btn-disabled reduz a opacidade e troca o cursor,
+   comunicando visualmente que o botão está inativo. Combina-se com o
+   atributo HTML "disabled" e é explicitamente excluído dos efeitos
+   das Seções 5 e 6 pelo seletor :not(.btn-disabled).
+===================================================================== */
+
+.btn-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

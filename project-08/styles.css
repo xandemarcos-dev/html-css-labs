@@ -1,0 +1,250 @@
+/* ===== Reset básico =====
+   O seletor universal (*) aplica box-sizing: border-box a todos os
+   elementos. Incluir ::before e ::after garante que os pseudo-elementos
+   também sigam a regra. Assim, padding e border passam a ser calculados
+   DENTRO da largura/altura declaradas — resolvendo o estouro da caixa
+   de 100% mostrado na última seção. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f5f7;
+  color: #2d2d2d;
+  line-height: 1.6;
+}
+
+/* ===== Cabeçalho ===== */
+header {
+  background-color: #1f3a5f;
+  color: #ffffff;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+header h1 {
+  margin: 0 0 12px;
+  font-size: 2.2rem;
+}
+
+.subtitulo {
+  max-width: 620px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+}
+
+/* ===== Layout principal ===== */
+main {
+  max-width: 760px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* ===== Demonstração do Box Model =====
+   Caixas aninhadas: cada div representa uma camada.
+   As cores tornam cada camada visível. */
+.demo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+
+/* Camada MARGIN — fundo azul claro */
+.caixa-margin {
+  position: relative;
+  background-color: #c3d9f0;
+  padding: 48px;          /* este espaço representa a margem */
+  border-radius: 6px;
+}
+
+/* Camada BORDER — fundo amarelo */
+.caixa-border {
+  position: relative;
+  background-color: #ffe08a;
+  padding: 40px;          /* este espaço representa a borda */
+  border-radius: 4px;
+}
+
+/* Camada PADDING — fundo verde claro */
+.caixa-padding {
+  position: relative;
+  background-color: #bfe3c0;
+  padding: 44px;          /* o preenchimento em si */
+  border-radius: 4px;
+}
+
+/* Camada CONTENT — fundo branco */
+.caixa-content {
+  background-color: #ffffff;
+  border: 1px dashed #999;
+  color: #1f3a5f;
+  font-weight: bold;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+/* ===== Rótulos de cada camada ===== */
+.rotulo {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  font-size: 0.72rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #555;
+}
+
+/* ===== Cartões de texto (legenda e exemplo) ===== */
+.legenda,
+.exemplo-real {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.legenda h2,
+.exemplo-real h2 {
+  margin-top: 0;
+  color: #1f3a5f;
+}
+
+.legenda ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.legenda li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+/* Quadradinho de cor da legenda */
+.cor {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.cor-content { background-color: #ffffff; border: 1px dashed #999; }
+.cor-padding { background-color: #bfe3c0; }
+.cor-border  { background-color: #ffe08a; }
+.cor-margin  { background-color: #c3d9f0; }
+
+/* ===== Exemplo prático ===== */
+.cartao {
+  width: 240px;
+  padding: 20px;
+  border: 4px solid #1f3a5f;
+  margin: 30px auto 0;
+  background-color: #eef3f9;
+  border-radius: 6px;
+}
+
+code {
+  background-color: #f0f0f0;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* ===== Problema clássico da caixa de 100% ===== */
+.problema h3 {
+  margin-bottom: 4px;
+}
+
+.titulo-erro { color: #c0392b; }
+.titulo-ok   { color: #1e8449; }
+
+.conta {
+  margin-top: 0;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* Container de referência: representa o espaço disponível.
+   overflow-x mostra o estouro de forma contida, sem quebrar a página toda. */
+.container-demo {
+  background-color: #f0f0f0;
+  border: 2px dashed #b0b0b0;
+  margin-bottom: 28px;
+  overflow-x: auto;
+}
+
+/* Caixa que ESTOURA: content-box soma padding + borda à largura.
+   100% + 30px*2 + 6px*2 = 100% + 72px → mais larga que o container. */
+.caixa-estoura {
+  box-sizing: content-box;   /* sobrescreve o reset global border-box */
+  width: 100%;
+  padding: 30px;
+  border: 6px solid #c0392b;
+  background-color: #fdecea;
+  color: #c0392b;
+  font-weight: bold;
+}
+
+/* Caixa CORRETA: border-box inclui padding + borda dentro dos 100%. */
+.caixa-ok {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 30px;
+  border: 6px solid #1e8449;
+  background-color: #e9f7ef;
+  color: #1e8449;
+  font-weight: bold;
+}
+
+/* ===== Truque do margin: auto =====
+   Funciona porque o elemento é block e tem width definido: o navegador
+   distribui o espaço horizontal restante igualmente entre as margens. */
+.centralizada {
+  width: 220px;
+  margin: 0 auto;                /* 0 vertical, auto horizontal */
+  padding: 16px;
+  background-color: #eef3f9;
+  border: 2px solid #1f3a5f;
+  color: #1f3a5f;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* ===== display: block vs inline-block =====
+   Mesmas dimensões nos dois grupos; só muda o display. */
+.bloco-block,
+.bloco-inline {
+  width: 80px;
+  padding: 14px;
+  margin: 6px 6px 0 0;
+  background-color: #ffe08a;
+  border: 2px solid #b8860b;
+  color: #5a4500;
+  text-align: center;
+  font-weight: bold;
+}
+
+.bloco-block {
+  display: block;                /* cada caixa ocupa uma linha inteira */
+}
+
+.bloco-inline {
+  display: inline-block;         /* caixas lado a lado, ainda com width/padding */
+}
+
+/* ===== Rodapé ===== */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+  font-size: 0.9rem;
+}

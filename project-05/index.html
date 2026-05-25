@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- ===== Básico ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tour Virtual — UTFPR Guarapuava | Guia Multimídia da Cidade</title>
+
+  <!-- ===== SEO ===== -->
+  <meta name="description"
+        content="Tour virtual multimídia pela cidade de Guarapuava (PR) e pela UTFPR Câmpus Guarapuava: vídeo, mapa, trilha sonora e o ecossistema de inovação Vale do Genoma.">
+  <meta name="keywords"
+        content="Guarapuava, UTFPR, UTFPR Guarapuava, tour virtual, Paraná, Vale do Genoma, universidade, tecnologia, turismo">
+  <meta name="author" content="Alexandre Bebici Couto Marcos">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="pt-BR">
+  <!-- Ao publicar o site, troque o domínio abaixo pela URL real -->
+  <link rel="canonical" href="https://exemplo.com/tour-virtual-utfpr-guarapuava/">
+
+  <!-- ===== Open Graph (Facebook, LinkedIn, WhatsApp…) ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tour Virtual UTFPR Guarapuava">
+  <meta property="og:title" content="Tour Virtual — UTFPR Guarapuava">
+  <meta property="og:description"
+        content="Uma viagem multimídia pela cidade de Guarapuava e pela UTFPR: vídeo, mapa e trilha sonora.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://exemplo.com/tour-virtual-utfpr-guarapuava/">
+  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:image:alt" content="Tour Virtual da UTFPR Câmpus Guarapuava">
+
+  <!-- ===== Twitter / X Card ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tour Virtual — UTFPR Guarapuava">
+  <meta name="twitter:description"
+        content="Uma viagem multimídia pela cidade de Guarapuava e pela UTFPR.">
+  <meta name="twitter:image" content="assets/img/og-image.jpg">
+
+  <!-- ===== Favicon ===== -->
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/favicon.svg">
+
+  <!-- ===== Cor da barra do navegador (segue o tema do sistema) ===== -->
+  <meta name="theme-color" content="#eef1f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090d1a" media="(prefers-color-scheme: dark)">
+
+  <!-- ===== Tema: define antes de pintar a tela (evita o "flash") ===== -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('tema')
+          || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = t;
+      } catch (e) { /* localStorage indisponível: ignora */ }
+    })();
+  </script>
+
+  <!-- ===== Tipografia (Google Fonts): Plus Jakarta Sans + Inter ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+  <!-- ===== Estilos ===== -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ACESSIBILIDADE: atalho para pular a navegação (visível ao focar) -->
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ============================================================
+       FUNDO DECORATIVO
+       Orbes coloridos e desfocados que dão profundidade e fazem o
+       efeito de vidro (glassmorphism) aparecer sobre eles.
+       aria-hidden: puramente decorativo, ignorado por leitores de tela.
+  ============================================================ -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb--1"></span>
+    <span class="orb orb--2"></span>
+    <span class="orb orb--3"></span>
+  </div>
+
+  <!-- ============================================================
+       CABEÇALHO + NAVEGAÇÃO (barra de vidro fixa)
+  ============================================================ -->
+  <header class="site-header">
+    <nav class="nav glass" id="nav" aria-label="Navegação principal">
+      <div class="nav__inner">
+        <a href="#topo" class="nav__brand">
+          <span class="nav__dot" aria-hidden="true"></span>
+          UTFPR&nbsp;<span class="nav__brand-extra">Guarapuava</span>
+        </a>
+
+        <div class="nav__actions">
+          <ul class="nav__links" role="list">
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#video">Vídeo</a></li>
+            <li><a href="#mapa">Mapa</a></li>
+            <li><a href="#audio">Áudio</a></li>
+          </ul>
+
+          <!-- Botão de tema: o rótulo e o aria-pressed são atualizados via JS -->
+          <button class="theme-toggle glass" id="theme-toggle" type="button"
+                  aria-label="Alternar tema claro ou escuro">
+            <!-- Ícone exibido conforme o tema ativo (controlado por CSS) -->
+            <svg class="theme-toggle__icon icon-sun" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4.5"/>
+              <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.5 1.5M17.9 17.9l1.5 1.5M2.5 12h2M19.5 12h2M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/>
+            </svg>
+            <svg class="theme-toggle__icon icon-moon" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       CONTEÚDO PRINCIPAL
+  ============================================================ -->
+  <main id="conteudo">
+
+    <!-- ===== 1. HERO ===== -->
+    <section class="hero" id="topo" aria-labelledby="hero-title">
+      <div class="hero__content">
+        <span class="pill glass">✦ Cartão de visitas virtual</span>
+        <h1 class="hero__title" id="hero-title">
+          Tour Virtual
+          <span class="hero__title-accent">UTFPR Guarapuava</span>
+        </h1>
+        <p class="hero__subtitle">
+          Uma viagem multimídia pela cidade de Guarapuava e pelo campus que
+          forma tecnologia, ciência e inovação no coração do Paraná.
+        </p>
+        <div class="hero__actions">
+          <a href="#video" class="btn btn--primary">Explorar as mídias</a>
+          <a href="#sobre" class="btn btn--ghost glass">Conhecer a região</a>
+        </div>
+      </div>
+
+      <!-- Indicador de rolagem -->
+      <a href="#sobre" class="scroll-cue" aria-label="Ir para a próxima seção">
+        <span class="scroll-cue__dot"></span>
+      </a>
+    </section>
+
+    <!-- ===== 2. SOBRE GUARAPUAVA — cards de vidro ===== -->
+    <section class="section" id="sobre" aria-labelledby="sobre-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Conheça a região</p>
+          <h2 class="section__title" id="sobre-title">Guarapuava em destaque</h2>
+          <p class="section__lead">
+            Na região central do Paraná, Guarapuava une história, natureza,
+            agronegócio e um ecossistema crescente de inovação.
+          </p>
+        </div>
+
+        <!-- Lista de cards (ul/li → semântica de lista de itens relacionados) -->
+        <ul class="cards" role="list">
+
+          <li>
+            <article class="card glass reveal">
+              <span class="icon-tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                     focusable="false">
+                  <path d="M3 21h18"/>
+                  <path d="M5 21V8l6-4v17"/>
+                  <path d="M11 21V10l8 4v7"/>
+                  <path d="M8 9.5v.01M8 13v.01M8 16.5v.01M15 15v.01M15 18v.01"/>
+                </svg>
+              </span>
+              <h3 class="card__title">Cidade de Guarapuava</h3>
+              <p class="card__text">
+                Um dos maiores municípios em área do Paraná, conhecido pelo
+                clima frio, pela força do agronegócio e por ser um polo
+                regional de educação e serviços.
+              </p>
+            </article>
+          </li>
+
+          <li>
+            <article class="card glass reveal">
+              <span class="icon-tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                     focusable="false">
+                  <path d="M12 4 2 9l10 5 10-5-10-5Z"/>
+                  <path d="M6 11.5V17c0 1.66 2.69 3 6 3s6-1.34 6-3v-5.5"/>
+                  <path d="M21 9v6"/>
+                </svg>
+              </span>
+              <h3 class="card__title">UTFPR Guarapuava</h3>
+              <p class="card__text">
+                A Universidade Tecnológica Federal do Paraná mantém no campus
+                cursos voltados à tecnologia e à engenharia, aproximando
+                ensino, pesquisa e comunidade.
+              </p>
+            </article>
+          </li>
+
+          <li>
+            <article class="card glass reveal">
+              <span class="icon-tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                     focusable="false">
+                  <path d="M7 3c0 4.5 10 6.5 10 9s-10 4.5-10 9"/>
+                  <path d="M17 3c0 4.5-10 6.5-10 9s10 4.5 10 9"/>
+                  <path d="M8 6h8M9 9h6M9 15h6M8 18h8"/>
+                </svg>
+              </span>
+              <h3 class="card__title">Vale do Genoma</h3>
+              <p class="card__text">
+                O ecossistema de inovação de Guarapuava conecta universidade,
+                startups e empresas em torno de tecnologia, biotecnologia e
+                desenvolvimento regional.
+              </p>
+            </article>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 3. VÍDEO — iframe do YouTube ===== -->
+    <section class="section" id="video" aria-labelledby="video-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Multimídia</p>
+          <h2 class="section__title" id="video-title">Guarapuava em vídeo</h2>
+          <p class="section__lead">
+            Uma apresentação audiovisual da cidade e da região.
+          </p>
+        </div>
+
+        <!-- <figure>/<figcaption>: o vídeo é uma mídia com legenda.
+             loading="lazy" adia o carregamento até estar perto da tela. -->
+        <figure class="frame glass reveal">
+          <div class="media media--video">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/Ihvo_vH26e4"
+              title="Vídeo de apresentação de Guarapuava"
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <figcaption class="frame__caption">
+            Vídeo de apresentação da cidade de Guarapuava e região.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== 4. MAPA — Google Maps embed ===== -->
+    <section class="section" id="mapa" aria-labelledby="mapa-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Localização</p>
+          <h2 class="section__title" id="mapa-title">Como chegar ao campus</h2>
+          <p class="section__lead">
+            A UTFPR Câmpus Guarapuava no mapa — planeje a sua visita.
+          </p>
+        </div>
+
+        <figure class="frame glass reveal">
+          <div class="media media--map">
+            <iframe
+              src="https://www.google.com/maps?q=UTFPR+C%C3%A2mpus+Guarapuava&output=embed"
+              title="Mapa da UTFPR Câmpus Guarapuava"
+              width="100%"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <figcaption class="frame__caption">
+            Localização da UTFPR Câmpus Guarapuava.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== 5. ÁUDIO — TRILHA SONORA ===== -->
+    <section class="section" id="audio" aria-labelledby="audio-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Trilha sonora</p>
+          <h2 class="section__title" id="audio-title">Música da página</h2>
+          <p class="section__lead">
+            Uma faixa instrumental animada para embalar a sua visita virtual.
+          </p>
+        </div>
+
+        <!-- O <audio> é descrito pela <figcaption> via aria-describedby -->
+        <figure class="audio-card glass reveal">
+          <span class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                 focusable="false">
+              <path d="M4 15v-3a8 8 0 0 1 16 0v3"/>
+              <path d="M4 15a2 2 0 0 1 2 2v2a2 2 0 0 1-4 0v-2a2 2 0 0 1 2-2Z"/>
+              <path d="M20 15a2 2 0 0 0-2 2v2a2 2 0 0 0 4 0v-2a2 2 0 0 0-2-2Z"/>
+            </svg>
+          </span>
+
+          <div class="audio-card__body">
+            <h3 class="audio-card__title">Faixa instrumental — eletrônica animada</h3>
+
+            <!-- controls habilitado · SEM autoplay -->
+            <audio controls preload="metadata" class="audio-player"
+                   aria-describedby="audio-desc">
+              <source src="assets/audio/trilha-guarapuava.mp3" type="audio/mpeg">
+              Seu navegador não suporta o elemento de áudio.
+            </audio>
+
+            <!-- ACESSIBILIDADE: parágrafo que descreve o áudio para
+                 quem não pode ouvi-lo (requisito da atividade). -->
+            <figcaption class="audio-desc" id="audio-desc">
+              <strong>Descrição do áudio:</strong> esta é uma faixa musical
+              instrumental, sem voz ou narração. Trata-se de uma música
+              eletrônica animada, de batida acelerada e ritmo dançante, com
+              sons sintetizados e um clima alegre e energético. Ela funciona
+              apenas como trilha sonora de fundo da página — não contém
+              nenhuma informação falada sobre Guarapuava ou a UTFPR, portanto
+              quem não puder ouvi-la não perde conteúdo do site.
+            </figcaption>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       6. RODAPÉ
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container footer__content">
+      <p class="footer__brand">UTFPR — Universidade Tecnológica Federal do Paraná</p>
+      <p class="footer__line">Pós-graduação em Desenvolvimento Web</p>
+      <p class="footer__line">Desenvolvido por <strong>Alexandre Bebici Couto Marcos</strong></p>
+      <p class="footer__year">© <span id="ano">2026</span> — Câmpus Guarapuava</p>
+    </div>
+  </footer>
+
+  <!-- Script no fim do <body>: não bloqueia a renderização -->
+  <script src="script.js"></script>
+</body>
+</html>

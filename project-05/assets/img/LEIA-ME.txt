@@ -1,0 +1,21 @@
+Imagens do projeto.
+
+Imagem de compartilhamento em redes sociais (Open Graph / Twitter):
+
+    og-image.svg   — ARQUIVO-FONTE editável (já incluído), 1200 x 630 px
+    og-image.jpg   — versão final usada pelo site (você deve gerar)
+
+O index.html referencia "assets/img/og-image.jpg". Redes sociais
+(WhatsApp, Facebook, LinkedIn, X) não leem SVG, por isso é preciso
+exportar o SVG para JPG.
+
+COMO EXPORTAR o og-image.svg para og-image.jpg:
+  - Abra o og-image.svg no navegador, tire um print e salve como JPG; ou
+  - Use um conversor on-line (pesquise por "SVG to JPG"); ou
+  - Abra em um editor (Figma, Inkscape, Photopea) e exporte como JPG.
+  Mantenha o tamanho 1200 x 630 px e salve nesta pasta como og-image.jpg.
+
+Sem o og-image.jpg o site funciona normalmente; a imagem só aparece
+quando o link é compartilhado em redes sociais.
+
+(Este LEIA-ME.txt pode ser apagado.)

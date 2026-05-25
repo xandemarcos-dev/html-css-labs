@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Florescer Aromas — velas artesanais esculpidas à mão em formato de flores. Ceras naturais de coco e soja, aromas exclusivos e embalagem presente inclusa.">
+  <meta property="og:title" content="Florescer Aromas — Arte que floresce, aroma que acolhe">
+  <meta property="og:description" content="Velas artesanais esculpidas à mão em cera natural de coco e soja, com aromas exclusivos que transformam qualquer ambiente num jardim aromático.">
+  <meta property="og:image" content="https://images.pexels.com/photos/34416863/pexels-photo-34416863.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
+  <title>Florescer Aromas — Velas Artesanais Florais</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo</a>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       HEADER — sticky, com menu hambúrguer sem JS em mobile
+  ══════════════════════════════════════════════════════════════════════ -->
+  <header class="header">
+    <nav class="nav" aria-label="Navegação principal">
+
+      <a href="#" class="nav__logo" aria-label="Florescer Aromas — Página inicial">
+        <span class="nav__logo-icone" aria-hidden="true">🌸</span>
+        <span class="nav__logo-texto">Florescer Aromas</span>
+      </a>
+
+      <input id="nav-toggle" class="nav__toggle-input" type="checkbox" aria-hidden="true">
+      <label for="nav-toggle" class="nav__toggle-label" aria-label="Abrir menu de navegação">
+        <span class="nav__hamburguer" aria-hidden="true"></span>
+      </label>
+
+      <ul class="nav__lista" role="list">
+        <li class="nav__item">
+          <a href="#produtos" class="nav__link" aria-current="page">Produtos</a>
+        </li>
+        <li class="nav__item">
+          <a href="#sobre" class="nav__link">Sobre</a>
+        </li>
+        <li class="nav__item">
+          <a href="#depoimentos" class="nav__link">Depoimentos</a>
+        </li>
+        <li class="nav__item">
+          <a href="#contato" class="nav__link">Contato</a>
+        </li>
+      </ul>
+
+      <button id="tema-toggle" class="nav__tema-toggle" type="button"
+              aria-label="Alternar para modo escuro" title="Alternar tema claro/escuro">
+        <span id="tema-icone" aria-hidden="true">🌙</span>
+      </button>
+
+    </nav>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       MAIN — scroll-snap container
+  ══════════════════════════════════════════════════════════════════════ -->
+  <main id="conteudo-principal" role="main">
+
+    <!-- ─── HERO ──────────────────────────────────────────────────── -->
+    <section id="hero" class="hero">
+      <div class="container hero__conteudo">
+        <p class="hero__eyebrow">✿ Artesanal &amp; Natural</p>
+        <h1 class="hero__titulo">Arte que floresce,<br>aroma que acolhe</h1>
+        <p class="hero__subtitulo">
+          Velas esculpidas à mão em cera natural de coco e soja, com aromas
+          exclusivos que transformam qualquer ambiente num jardim aromático —
+          perfeitas para presentear com alma.
+        </p>
+        <div class="hero__cta">
+          <a href="#produtos" class="btn btn--primario">Ver Coleção</a>
+          <a href="#contato" class="btn btn--secundario">Encomendar Agora</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PRODUTOS ───────────────────────────────────────────────── -->
+    <section id="produtos" class="produtos">
+      <div class="container">
+        <header class="secao__cabecalho">
+          <h2 class="secao__titulo">Nossa Coleção</h2>
+          <p class="secao__subtitulo">Cada peça é única, esculpida com amor e intenção.</p>
+        </header>
+
+        <ul class="produtos__grade" role="list">
+
+          <li>
+            <article class="cartao-produto">
+              <figure class="cartao-produto__figura">
+                <img src="https://images.pexels.com/photos/36851338/pexels-photo-36851338.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop"
+                     alt="Vela Rosa Eterna — vela artesanal esculpida em cera com formato de flor, pétalas delicadas em tom rosê"
+                     loading="lazy" decoding="async" width="400" height="400">
+              </figure>
+              <div class="cartao-produto__corpo">
+                <h3 class="cartao-produto__nome">Vela Rosa Eterna</h3>
+                <p class="cartao-produto__aroma">✿ Rosas e baunilha</p>
+                <p class="cartao-produto__preco" aria-label="Preço: R$ 89,90">R$ 89,90</p>
+                <a href="#contato" class="btn btn--encomendar">
+                  Encomendar <span class="btn__seta" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="cartao-produto">
+              <figure class="cartao-produto__figura">
+                <img src="https://images.pexels.com/photos/36563154/pexels-photo-36563154.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop"
+                     alt="Vela Tulipa Suave — velas artesanais em cera com formato de flores escultóricas, tons suaves"
+                     loading="lazy" decoding="async" width="400" height="400">
+              </figure>
+              <div class="cartao-produto__corpo">
+                <h3 class="cartao-produto__nome">Vela Tulipa Suave</h3>
+                <p class="cartao-produto__aroma">✿ Lavanda e jasmim</p>
+                <p class="cartao-produto__preco" aria-label="Preço: R$ 79,90">R$ 79,90</p>
+                <a href="#contato" class="btn btn--encomendar">
+                  Encomendar <span class="btn__seta" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="cartao-produto">
+              <figure class="cartao-produto__figura">
+                <img src="https://images.pexels.com/photos/6734738/pexels-photo-6734738.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop"
+                     alt="Arranjo Orquídea — vela esculpida em cera com formato de lótus acesa, sustentada com delicadeza"
+                     loading="lazy" decoding="async" width="400" height="400">
+              </figure>
+              <div class="cartao-produto__corpo">
+                <h3 class="cartao-produto__nome">Arranjo Orquídea</h3>
+                <p class="cartao-produto__aroma">✿ Sândalo e âmbar</p>
+                <p class="cartao-produto__preco" aria-label="Preço: R$ 129,90">R$ 129,90</p>
+                <a href="#contato" class="btn btn--encomendar">
+                  Encomendar <span class="btn__seta" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="cartao-produto">
+              <figure class="cartao-produto__figura">
+                <img src="https://images.pexels.com/photos/27549293/pexels-photo-27549293.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop"
+                     alt="Vaso Buquê Seco — velas esculpidas em cera com flores e folhas secas integradas ao design botânico"
+                     loading="lazy" decoding="async" width="400" height="400">
+              </figure>
+              <div class="cartao-produto__corpo">
+                <h3 class="cartao-produto__nome">Vaso Buquê Seco</h3>
+                <p class="cartao-produto__aroma">✿ Madeira e almíscar</p>
+                <p class="cartao-produto__preco" aria-label="Preço: R$ 99,90">R$ 99,90</p>
+                <a href="#contato" class="btn btn--encomendar">
+                  Encomendar <span class="btn__seta" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="cartao-produto">
+              <figure class="cartao-produto__figura">
+                <img src="https://images.pexels.com/photos/37194022/pexels-photo-37194022.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop"
+                     alt="Vela Girassol Alegre — velas artesanais esculpidas em cera com pétalas de girassol em design detalhado"
+                     loading="lazy" decoding="async" width="400" height="400">
+              </figure>
+              <div class="cartao-produto__corpo">
+                <h3 class="cartao-produto__nome">Vela Girassol Alegre</h3>
+                <p class="cartao-produto__aroma">✿ Cítrico e mel</p>
+                <p class="cartao-produto__preco" aria-label="Preço: R$ 74,90">R$ 74,90</p>
+                <a href="#contato" class="btn btn--encomendar">
+                  Encomendar <span class="btn__seta" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="cartao-produto cartao-produto--destaque">
+              <figure class="cartao-produto__figura">
+                <img src="https://images.pexels.com/photos/34416863/pexels-photo-34416863.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop"
+                     alt="Kit Presente Especial — coleção vibrante de velas artesanais esculpidas em formato de flores sobre mesa"
+                     loading="lazy" decoding="async" width="400" height="400">
+              </figure>
+              <div class="cartao-produto__corpo">
+                <p class="cartao-produto__badge" aria-label="Produto em destaque">✨ Mais presenteado</p>
+                <h3 class="cartao-produto__nome">Kit Presente Especial</h3>
+                <p class="cartao-produto__aroma">✿ 3 velas à sua escolha</p>
+                <p class="cartao-produto__preco" aria-label="Preço: R$ 219,90">R$ 219,90</p>
+                <a href="#contato" class="btn btn--encomendar">
+                  Encomendar <span class="btn__seta" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- ─── SOBRE ──────────────────────────────────────────────────── -->
+    <section id="sobre" class="sobre">
+      <div class="container sobre__wrapper">
+
+        <div class="sobre__conteudo">
+          <h2 class="secao__titulo">Feito com amor,<br>entregue com alma</h2>
+
+          <p class="sobre__texto">
+            Florescer Aromas nasceu de um desejo simples: transformar o ordinário em
+            extraordinário. Cada vela é esculpida à mão em nosso pequeno ateliê,
+            modelando pétalas e folhagens com a paciência de quem cultiva um jardim real.
+          </p>
+          <p class="sobre__texto">
+            Usamos apenas ceras naturais de coco e soja — livres de parafina e toxinas
+            — que garantem uma queima mais limpa, mais longa e mais consciente. Nossos
+            aromas são criados em parceria com perfumistas especializados, resultando
+            em fragrâncias que contam histórias.
+          </p>
+          <p class="sobre__texto">
+            Cada peça chega até você embrulhada com cuidado, pronta para ser presenteada
+            sem precisar de mais nada. Porque acreditamos que o presente começa antes da
+            abertura da caixa — começa no gesto de quem escolhe algo feito com amor.
+          </p>
+
+          <ul class="sobre__lista" role="list">
+            <li class="sobre__lista-item">🌿 Cera 100% natural de coco e soja</li>
+            <li class="sobre__lista-item">🕯️ Esculpida à mão, peça a peça</li>
+            <li class="sobre__lista-item">🎁 Embalagem presente inclusa sem custo adicional</li>
+            <li class="sobre__lista-item">✨ Aromas exclusivos de perfumistas especializados</li>
+          </ul>
+        </div>
+
+        <figure class="sobre__figura">
+          <picture>
+            <source type="image/webp" srcset="https://images.pexels.com/photos/34183141/pexels-photo-34183141.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop&fm=webp">
+            <img src="https://images.pexels.com/photos/34183141/pexels-photo-34183141.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop"
+                 alt="Ateliê da Florescer Aromas — duas velas artesanais esculpidas em formato de flores acesas sobre mesa de madeira"
+                 loading="lazy" decoding="async" width="600" height="500">
+          </picture>
+          <figcaption class="sobre__figura-legenda">Nosso ateliê — onde cada vela ganha vida</figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- ─── DIFERENCIAIS ────────────────────────────────────────────── -->
+    <section id="diferenciais" class="diferenciais">
+      <div class="container">
+        <h2 class="sr-only">Nossos diferenciais</h2>
+        <ul class="diferenciais__grade" role="list">
+          <li class="diferencial">
+            <span class="diferencial__icone" aria-hidden="true">🌿</span>
+            <h3 class="diferencial__titulo">Cera 100% natural</h3>
+            <p class="diferencial__texto">Coco e soja, sem parafina. Boa para você e para o planeta.</p>
+          </li>
+          <li class="diferencial">
+            <span class="diferencial__icone" aria-hidden="true">🕯️</span>
+            <h3 class="diferencial__titulo">Esculpidas à mão</h3>
+            <p class="diferencial__texto">Cada detalhe modelado com atenção e cuidado — peça única.</p>
+          </li>
+          <li class="diferencial">
+            <span class="diferencial__icone" aria-hidden="true">🎁</span>
+            <h3 class="diferencial__titulo">Embalagem presente inclusa</h3>
+            <p class="diferencial__texto">Chega pronta para presentear, sem custo adicional.</p>
+          </li>
+          <li class="diferencial">
+            <span class="diferencial__icone" aria-hidden="true">✨</span>
+            <h3 class="diferencial__titulo">Aromas exclusivos</h3>
+            <p class="diferencial__texto">Fragrâncias únicas criadas por perfumistas especializados.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ─── DEPOIMENTOS ─────────────────────────────────────────────── -->
+    <section id="depoimentos" class="depoimentos">
+      <div class="container">
+        <header class="secao__cabecalho">
+          <h2 class="secao__titulo">Quem recebeu, se apaixonou</h2>
+          <p class="secao__subtitulo">Histórias reais de quem escolheu presentear com Florescer.</p>
+        </header>
+
+        <div class="depoimentos__grade">
+
+          <article class="depoimento">
+            <blockquote class="depoimento__citacao">
+              <p>"Presente mais lindo que já dei. A embalagem é um sonho — parecia que estava abrindo uma obra de arte."</p>
+            </blockquote>
+            <footer class="depoimento__autora">
+              <span class="depoimento__avatar" aria-hidden="true">🌸</span>
+              <cite class="depoimento__nome">Mariana S.</cite>
+            </footer>
+          </article>
+
+          <article class="depoimento">
+            <blockquote class="depoimento__citacao">
+              <p>"O aroma dura semanas. Minha casa virou um jardim. Cada vez que acendo, me transporto para outro lugar."</p>
+            </blockquote>
+            <footer class="depoimento__autora">
+              <span class="depoimento__avatar" aria-hidden="true">🌷</span>
+              <cite class="depoimento__nome">Camila R.</cite>
+            </footer>
+          </article>
+
+          <article class="depoimento">
+            <blockquote class="depoimento__citacao">
+              <p>"Encomendei personalizado e ficou perfeito. O atendimento superou todas as expectativas. Voltarei sempre."</p>
+            </blockquote>
+            <footer class="depoimento__autora">
+              <span class="depoimento__avatar" aria-hidden="true">🌺</span>
+              <cite class="depoimento__nome">Juliana M.</cite>
+            </footer>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CONTATO ─────────────────────────────────────────────────── -->
+    <section id="contato" class="contato">
+      <div class="container">
+        <header class="secao__cabecalho">
+          <h2 class="secao__titulo">Faça sua encomenda</h2>
+          <p class="secao__subtitulo">Atendemos por formulário ou WhatsApp</p>
+        </header>
+
+        <form class="formulario" action="#" method="post" novalidate>
+          <fieldset class="formulario__conjunto">
+            <legend class="formulario__legenda">Dados da encomenda</legend>
+
+            <div class="formulario__linha formulario__linha--dupla">
+              <div class="formulario__grupo">
+                <label for="nome" class="formulario__rotulo">
+                  Nome completo
+                  <abbr title="Campo obrigatório" aria-label="obrigatório">*</abbr>
+                </label>
+                <input id="nome" class="formulario__campo" type="text" name="nome"
+                       autocomplete="name" required placeholder="Seu nome completo">
+              </div>
+              <div class="formulario__grupo">
+                <label for="email" class="formulario__rotulo">
+                  E-mail
+                  <abbr title="Campo obrigatório" aria-label="obrigatório">*</abbr>
+                </label>
+                <input id="email" class="formulario__campo" type="email" name="email"
+                       autocomplete="email" required placeholder="seu@email.com">
+              </div>
+            </div>
+
+            <div class="formulario__linha formulario__linha--dupla">
+              <div class="formulario__grupo">
+                <label for="telefone" class="formulario__rotulo">Telefone / WhatsApp</label>
+                <input id="telefone" class="formulario__campo" type="tel" name="telefone"
+                       autocomplete="tel" placeholder="(11) 99999-9999">
+              </div>
+              <div class="formulario__grupo">
+                <label for="produto" class="formulario__rotulo">
+                  Produto desejado
+                  <abbr title="Campo obrigatório" aria-label="obrigatório">*</abbr>
+                </label>
+                <div class="formulario__select-wrapper">
+                  <select id="produto" class="formulario__campo formulario__campo--select"
+                          name="produto" required>
+                    <option value="" disabled selected>Escolha uma opção</option>
+                    <option value="vela-rosa-eterna">Vela Rosa Eterna — R$ 89,90</option>
+                    <option value="vela-tulipa-suave">Vela Tulipa Suave — R$ 79,90</option>
+                    <option value="arranjo-orquidea">Arranjo Orquídea — R$ 129,90</option>
+                    <option value="vaso-buque-seco">Vaso Buquê Seco — R$ 99,90</option>
+                    <option value="vela-girassol-alegre">Vela Girassol Alegre — R$ 74,90</option>
+                    <option value="kit-presente-especial">Kit Presente Especial — R$ 219,90</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="formulario__grupo">
+              <label for="mensagem" class="formulario__rotulo">Mensagem / Personalização</label>
+              <textarea id="mensagem" class="formulario__campo formulario__campo--textarea"
+                        name="mensagem" rows="5"
+                        placeholder="Conte-nos sobre o pedido, data desejada ou personalizações..."></textarea>
+            </div>
+          </fieldset>
+
+          <div class="formulario__acoes">
+            <button type="submit" class="btn btn--primario btn--formulario">
+              Enviar Encomenda
+            </button>
+          </div>
+        </form>
+
+        <aside class="contato__whatsapp">
+          <p class="contato__whatsapp-texto">Prefere uma resposta rápida?</p>
+          <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20gostaria%20de%20encomendar%20uma%20vela%20da%20Florescer%20Aromas!"
+             class="btn btn--whatsapp"
+             target="_blank" rel="noopener noreferrer"
+             aria-label="Conversar pelo WhatsApp com a Florescer Aromas (abre em nova aba)">
+            <span aria-hidden="true">💬</span> Fale pelo WhatsApp
+          </a>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════════════════════════════ -->
+  <footer class="rodape">
+    <div class="container rodape__grade">
+
+      <div class="rodape__coluna rodape__coluna--marca">
+        <a href="#" class="rodape__logo" aria-label="Florescer Aromas — Voltar ao topo">
+          <span aria-hidden="true">🌸</span>
+          <span>Florescer Aromas</span>
+        </a>
+        <p class="rodape__tagline">Cada vela, uma história.</p>
+        <p class="rodape__descricao">
+          Velas artesanais esculpidas à mão com ceras naturais de coco e soja
+          e aromas exclusivos.
+        </p>
+      </div>
+
+      <nav class="rodape__coluna rodape__coluna--nav" aria-label="Navegação no rodapé">
+        <h3 class="rodape__coluna-titulo">Navegação</h3>
+        <ul class="rodape__lista" role="list">
+          <li><a href="#produtos" class="rodape__link">Produtos</a></li>
+          <li><a href="#sobre" class="rodape__link">Sobre nós</a></li>
+          <li><a href="#depoimentos" class="rodape__link">Depoimentos</a></li>
+          <li><a href="#contato" class="rodape__link">Encomendas</a></li>
+        </ul>
+      </nav>
+
+      <div class="rodape__coluna rodape__coluna--social">
+        <h3 class="rodape__coluna-titulo">Nos acompanhe</h3>
+        <ul class="rodape__social" role="list">
+          <li>
+            <a href="https://www.instagram.com/florescerAromas"
+               class="rodape__social-link"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Florescer Aromas no Instagram (abre em nova aba)">
+              <span class="rodape__social-icone" aria-hidden="true">📸</span>
+              Instagram
+            </a>
+          </li>
+          <li>
+            <a href="https://www.pinterest.com/florescerAromas"
+               class="rodape__social-link"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Florescer Aromas no Pinterest (abre em nova aba)">
+              <span class="rodape__social-icone" aria-hidden="true">📌</span>
+              Pinterest
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="rodape__creditos">
+      <p class="rodape__creditos-texto">
+        © 2024 Florescer Aromas. Feito com 🌸 e cuidado artesanal.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // ── Dark / Light Mode Toggle ──────────────────────────────────────────
+    (function() {
+      var html    = document.documentElement;
+      var btn     = document.getElementById('tema-toggle');
+      var icone   = document.getElementById('tema-icone');
+
+      function aplicarTema(tema) {
+        html.setAttribute('data-theme', tema);
+        localStorage.setItem('florescer-tema', tema);
+        if (icone)  { icone.textContent = tema === 'dark' ? '☀️' : '🌙'; }
+        if (btn)    {
+          btn.setAttribute(
+            'aria-label',
+            tema === 'dark' ? 'Alternar para modo claro' : 'Alternar para modo escuro'
+          );
+        }
+      }
+
+      // Aplica preferência salva ou detecta preferência do sistema
+      var salvo = localStorage.getItem('florescer-tema');
+      if (salvo) {
+        aplicarTema(salvo);
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        aplicarTema('dark');
+      }
+
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var atual = html.getAttribute('data-theme') || 'light';
+          aplicarTema(atual === 'dark' ? 'light' : 'dark');
+        });
+      }
+    }());
+
+    // ── Fecha menu hambúrguer ao clicar em link interno ───────────────────
+    document.querySelectorAll('.nav__link').forEach(function(link) {
+      link.addEventListener('click', function() {
+        var toggle = document.getElementById('nav-toggle');
+        if (toggle) { toggle.checked = false; }
+      });
+    });
+
+    // ── Marca link ativo no nav via Intersection Observer ────────────────
+    (function() {
+      var links    = document.querySelectorAll('.nav__link');
+      var sections = document.querySelectorAll('main section[id]');
+      if (!('IntersectionObserver' in window)) { return; }
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            links.forEach(function(link) {
+              link.removeAttribute('aria-current');
+              if (link.getAttribute('href') === '#' + entry.target.id) {
+                link.setAttribute('aria-current', 'page');
+              }
+            });
+          }
+        });
+      }, { threshold: 0.4 });
+
+      sections.forEach(function(section) { observer.observe(section); });
+    }());
+  </script>
+
+</body>
+</html>

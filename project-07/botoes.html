@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <!-- Metadados essenciais: codificação de caracteres e viewport responsivo -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Título exibido na aba do navegador -->
+  <title>Biblioteca de Botões — Componentes CSS</title>
+
+  <!-- Folha de estilos externa (zero estilos inline neste documento) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ================================================================
+       CONTEÚDO PRINCIPAL
+       <main> identifica o conteúdo central e único da página.
+  ================================================================= -->
+  <main class="container">
+
+    <!-- Cabeçalho: título e subtítulo descrevendo a biblioteca -->
+    <header class="cabecalho">
+      <h1 class="titulo">Biblioteca de Botões</h1>
+      <p class="subtitulo">
+        Coleção de componentes reutilizáveis que demonstra seletores
+        complexos, custom properties, estados de interação e o
+        princípio DRY aplicado à arquitetura de CSS.
+      </p>
+    </header>
+
+    <!-- ==============================================================
+         GRUPO DE BOTÕES
+         Container que agrupa todas as variantes de componente.
+         A proximidade dos elementos permite demonstrar o combinador
+         de irmão adjacente (.btn + .btn) na folha de estilos.
+    =============================================================== -->
+    <section class="grupo-botoes" aria-label="Variantes de botão">
+
+      <!-- Botão primário: ação principal da interface -->
+      <button type="button" class="btn btn-primary">Primário</button>
+
+      <!-- Botão de alerta: ações destrutivas ou de atenção -->
+      <button type="button" class="btn btn-alert">Alerta</button>
+
+      <!-- Botão outline: ação secundária; é um <a>, daí o uso de
+           text-decoration: none na classe base .btn -->
+      <a href="#" class="btn btn-outline">Outline</a>
+
+      <!-- Botão de download: revela um ícone via pseudo-elemento no hover -->
+      <button type="button" class="btn btn-download">Download</button>
+
+      <!-- Botão desabilitado: combina a variante primária com o
+           modificador .btn-disabled e o atributo nativo "disabled" -->
+      <button type="button" class="btn btn-primary btn-disabled" disabled>
+        Desabilitado
+      </button>
+
+    </section>
+
+  </main>
+
+</body>
+
+</html>

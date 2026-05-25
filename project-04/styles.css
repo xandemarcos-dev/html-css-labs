@@ -1,0 +1,11 @@
+video {
+  width: 640px;
+  height: 360px;
+  object-fit: cover;
+}
+
+iframe {
+  width: 640px;
+  height: 360px;
+  border: 0;
+}

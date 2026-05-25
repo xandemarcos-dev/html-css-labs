@@ -1,0 +1,17 @@
+Ícones SVG do projeto.
+
+Arquivos:
+    favicon.svg     — Ícone do site (favicon, exibido na aba)
+    city.svg        — Cidade de Guarapuava
+    graduation.svg  — UTFPR Guarapuava
+    dna.svg         — Vale do Genoma
+    headphones.svg  — Seção de áudio / podcast
+
+Observação:
+Os ícones de conteúdo (city, graduation, dna, headphones) também
+estão embutidos (inline) dentro do index.html. Isso permite que
+mudem de cor automaticamente no modo claro/escuro, pois usam
+stroke="currentColor".
+
+Os arquivos desta pasta servem como cópias reutilizáveis: podem
+ser usados em outras páginas com <img src="assets/icons/city.svg">.

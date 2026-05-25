@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx --version)",
+      "Read(//tmp/**)",
+      "Bash(node verify.js \"/tmp/tmp.o6E0U4FOIp\")",
+      "WebFetch(domain:www.youtube.com)",
+      "Bash(node httptest.js)"
+    ]
+  }
+}

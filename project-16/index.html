@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MercadoFácil - Sua loja online</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <input type="checkbox" id="modal-toggle" class="modal-toggle">
+
+    <header class="header">
+        <label for="menu-toggle" class="hamburger" aria-label="Abrir menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <div class="logo">
+            <span class="logo-icon">M</span>
+            <span class="logo-text">MercadoFácil</span>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" placeholder="Buscar produtos, marcas e muito mais...">
+            <button class="search-btn" aria-label="Buscar">&#128269;</button>
+        </div>
+
+        <div class="header-actions">
+            <a href="#" class="action-link">Olá, Alexandre</a>
+            <a href="#" class="action-link cart">
+                &#128722;
+                <span class="cart-badge">3</span>
+            </a>
+        </div>
+    </header>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="user-avatar">A</div>
+            <div class="user-info">
+                <strong>Alexandre</strong>
+                <small>Bem-vindo!</small>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active">
+                <span class="nav-icon">&#127968;</span>
+                <span>Início</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">&#128722;</span>
+                <span>Ofertas do dia</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">&#128218;</span>
+                <span>Categorias</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">&#10084;</span>
+                <span>Favoritos</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">&#128230;</span>
+                <span>Meus pedidos</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">&#128100;</span>
+                <span>Minha conta</span>
+            </a>
+            <a href="#" class="nav-item">
+                <span class="nav-icon">&#9881;</span>
+                <span>Configurações</span>
+            </a>
+            <a href="#" class="nav-item logout">
+                <span class="nav-icon">&#128682;</span>
+                <span>Sair</span>
+            </a>
+        </nav>
+    </aside>
+
+    <label for="menu-toggle" class="overlay"></label>
+
+    <main class="main-content">
+        <section class="banner">
+            <div class="banner-text">
+                <small>SUPER OFERTAS</small>
+                <h1>Até 70% OFF</h1>
+                <p>em milhares de produtos selecionados</p>
+                <label for="modal-toggle" class="banner-btn">Aproveitar</label>
+            </div>
+        </section>
+
+        <section class="categories">
+            <a href="#" class="category-chip">&#128241; Celulares</a>
+            <a href="#" class="category-chip">&#128187; Informática</a>
+            <a href="#" class="category-chip">&#128250; TV e Áudio</a>
+            <a href="#" class="category-chip">&#128717; Casa</a>
+            <a href="#" class="category-chip">&#128085; Moda</a>
+            <a href="#" class="category-chip">&#9917; Esportes</a>
+        </section>
+
+        <h2 class="section-title">Destaques para você</h2>
+
+        <section class="products-grid">
+            <article class="product-card promo product-1">
+                <span class="promo-badge">PROMO&Ccedil;&Atilde;O</span>
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3>Smartphone Galaxy Ultra Pro</h3>
+                    <p class="product-desc">256GB - C&acirc;mera tripla 108MP</p>
+                    <div class="product-price">
+                        <span class="old-price">R$ 5.999</span>
+                        <span class="new-price">R$ 3.499</span>
+                        <span class="discount">-42%</span>
+                    </div>
+                    <small class="installment">em 12x de R$ 291,58 sem juros</small>
+                </div>
+            </article>
+
+            <article class="product-card product-2">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3>Fone Bluetooth Pro</h3>
+                    <div class="product-price">
+                        <span class="new-price">R$ 299</span>
+                    </div>
+                    <small class="installment">em 6x sem juros</small>
+                </div>
+            </article>
+
+            <article class="product-card product-3">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3>Smartwatch Fit 5</h3>
+                    <div class="product-price">
+                        <span class="new-price">R$ 459</span>
+                    </div>
+                    <small class="installment">em 10x sem juros</small>
+                </div>
+            </article>
+
+            <article class="product-card promo product-4">
+                <span class="promo-badge">OFERTA</span>
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3>Notebook Gamer RTX</h3>
+                    <p class="product-desc">16GB RAM - SSD 512GB</p>
+                    <div class="product-price">
+                        <span class="old-price">R$ 7.999</span>
+                        <span class="new-price">R$ 5.499</span>
+                        <span class="discount">-31%</span>
+                    </div>
+                    <small class="installment">em 12x de R$ 458,25 sem juros</small>
+                </div>
+            </article>
+
+            <article class="product-card product-5">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3>C&acirc;mera 4K Action</h3>
+                    <div class="product-price">
+                        <span class="new-price">R$ 899</span>
+                    </div>
+                    <small class="installment">em 10x sem juros</small>
+                </div>
+            </article>
+
+            <article class="product-card product-6">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3>Tablet 10" Pro</h3>
+                    <div class="product-price">
+                        <span class="new-price">R$ 1.299</span>
+                    </div>
+                    <small class="installment">em 12x sem juros</small>
+                </div>
+            </article>
+
+            <article class="product-card product-7">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3>Console Next Gen</h3>
+                    <div class="product-price">
+                        <span class="new-price">R$ 3.799</span>
+                    </div>
+                    <small class="installment">em 12x sem juros</small>
+                </div>
+            </article>
+
+            <article class="product-card product-8">
+                <div class="product-image"></div>
+                <div class="product-info">
+                    <h3>Caixa de Som JBL</h3>
+                    <div class="product-price">
+                        <span class="new-price">R$ 349</span>
+                    </div>
+                    <small class="installment">em 6x sem juros</small>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a href="#" class="footer-item active">
+            <span>&#127968;</span>
+            <small>In&iacute;cio</small>
+        </a>
+        <a href="#" class="footer-item">
+            <span>&#128269;</span>
+            <small>Buscar</small>
+        </a>
+        <a href="#" class="footer-item">
+            <span>&#10084;</span>
+            <small>Favoritos</small>
+        </a>
+        <a href="#" class="footer-item">
+            <span>&#128722;</span>
+            <small>Carrinho</small>
+        </a>
+        <a href="#" class="footer-item">
+            <span>&#128100;</span>
+            <small>Conta</small>
+        </a>
+    </footer>
+
+    <div class="modal-wrapper" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <label for="modal-toggle" class="modal-backdrop" aria-label="Fechar modal"></label>
+        <div class="modal">
+            <header class="modal-header">
+                <h2 id="modal-title">&#127881; Oferta Exclusiva</h2>
+                <label for="modal-toggle" class="modal-close" aria-label="Fechar">&times;</label>
+            </header>
+            <div class="modal-body">
+                <p class="modal-lead">
+                    Parab&eacute;ns, Alexandre! Voc&ecirc; foi selecionado para receber
+                    um cupom exclusivo de desconto.
+                </p>
+
+                <div class="coupon">
+                    <small>SEU CUPOM</small>
+                    <strong>MERCADO30</strong>
+                    <span>30% OFF em toda a loja</span>
+                </div>
+
+                <ul class="modal-list">
+                    <li>&#9989; V&aacute;lido para todos os produtos</li>
+                    <li>&#9989; Use at&eacute; 31/12/2026</li>
+                    <li>&#9989; Frete gr&aacute;tis em compras acima de R$ 199</li>
+                </ul>
+
+                <div class="modal-actions">
+                    <label for="modal-toggle" class="btn btn-secondary">Agora n&atilde;o</label>
+                    <a href="#" class="btn btn-primary">Aproveitar cupom</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

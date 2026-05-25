@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS - Hierarquia de Decisão e Especificidade</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>CSS: Hierarquia de Decisão e Especificidade</h1>
+      <p class="subtitle">
+        Exemplos práticos de como o CSS resolve conflitos de estilos
+      </p>
+    </header>
+
+    <main>
+      <!-- SEÇÃO 1: HIERARQUIA DE DECISÃO -->
+      <section class="section-hierarchy">
+        <h2>Seção 1: Hierarquia de Decisão</h2>
+        <p class="section-description">
+          Demonstração de prioridade: User Agent → Arquivo CSS → !important
+        </p>
+
+        <div class="hierarchy-container">
+          <!-- Exemplo 1: Padrão do User Agent -->
+          <div class="example">
+            <h3>User Agent (Padrão do Navegador)</h3>
+            <p>Este parágrafo usa o estilo padrão do navegador</p>
+          </div>
+
+          <!-- Exemplo 2: Estilo do Arquivo CSS -->
+          <div class="example">
+            <h3>Estilo do Arquivo CSS</h3>
+            <p class="css-style">
+              Este parágrafo é estilizado pelo arquivo CSS
+            </p>
+          </div>
+
+          <!-- Exemplo 3: !important sobrepõe tudo -->
+          <div class="example">
+            <h3>!important - Sobrepõe Tudo</h3>
+            <p class="important-style">
+              Este parágrafo usa !important e prevalece sobre tudo
+            </p>
+          </div>
+
+          <!-- Exemplo 4: Conflito resolvido por cascata -->
+          <div class="example">
+            <h3>Conflito de Estilos (Cascata)</h3>
+            <p class="cascade-first cascade-second">
+              Múltiplas classes: prevalece a última definição
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 2: ESPECIFICIDADE -->
+      <section class="section-specificity">
+        <h2>Seção 2: Especificidade de Seletores</h2>
+        <p class="section-description">
+          Ordem de prioridade: Inline Style → ID → Classe/Atributo/Pseudo-classe
+          → Elemento/Pseudo-elemento
+        </p>
+
+        <div class="specificity-container">
+          <!-- Exemplo 1: Elemento e Pseudo-elemento (Especificidade Baixa) -->
+          <div class="example">
+            <h3>1. Elemento e Pseudo-elemento</h3>
+            <p class="element-style">
+              Este é um parágrafo com estilo de elemento (especificidade: 0,0,1)
+            </p>
+            <p class="element-pseudo">
+              Este parágrafo tem ::first-line em especificidade mínima
+            </p>
+          </div>
+
+          <!-- Exemplo 2: Classe, Atributo e Pseudo-classe -->
+          <div class="example">
+            <h3>2. Classe, Atributo e Pseudo-classe</h3>
+            <button class="btn-class">
+              Botão com Classe (Especificidade: 0,1,0)
+            </button>
+            <input
+              type="text"
+              placeholder="Input com atributo [type]"
+              class="input-attr"
+              value="Atributo (0,1,0)"
+            />
+            <a href="#" class="link-pseudo">Link com :hover (0,1,1)</a>
+          </div>
+
+          <!-- Exemplo 3: ID -->
+          <div class="example">
+            <h3>3. Seletor ID</h3>
+            <p id="id-selector">
+              Este parágrafo usa ID (Especificidade: 1,0,0) - MUITO específico
+            </p>
+          </div>
+
+          <!-- Exemplo 4: Inline Style (Especificidade Máxima) -->
+          <div class="example">
+            <h3>4. Inline Style</h3>
+            <p
+              style="
+                color: rgb(220, 53, 69);
+                font-weight: bold;
+                font-size: 18px;
+              "
+            >
+              Este parágrafo tem estilo inline (Especificidade: 1,0,0,0) -
+              Máxima prioridade
+            </p>
+          </div>
+
+          <!-- Exemplo 5: Comparação de Especificidades -->
+          <div class="example">
+            <h3>5. Comparação: Qual estilo vence?</h3>
+            <p id="compare-id" class="compare-class" style="color: red">
+              ID + Classe + Inline: Inline style vence! (color: red)
+            </p>
+            <p class="compare-class">
+              Apenas Classe: estilo aplicado (color: #2c3e50)
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 3: SELETORES COMBINADOS -->
+      <section class="section-selectors">
+        <h2>Seção 3: Seletores Compostos</h2>
+        <p class="section-description">
+          Exemplos de seletores de filho direto, descendente e adjacente.
+        </p>
+
+        <div class="selector-container">
+          <div class="example">
+            <h3>Filho Direto (&gt;)</h3>
+            <div class="selector-box parent-box">
+              <p>Filho direto 1</p>
+              <div>
+                <p>Filho indireto não selecionado por &gt;</p>
+              </div>
+              <p>Filho direto 2</p>
+            </div>
+            <p class="note">
+              O seletor <code>.parent-box &gt; p</code> alcança apenas os
+              parágrafos filhos imediatos.
+            </p>
+          </div>
+
+          <div class="example">
+            <h3>Descendente (espaço)</h3>
+            <div class="selector-box descendant-box">
+              <p>Parágrafo dentro do container</p>
+              <div>
+                <p>Parágrafo dentro de um filho</p>
+              </div>
+            </div>
+            <p class="note">
+              O seletor <code>.descendant-box p</code> alcança todos os
+              parágrafos dentro do elemento.
+            </p>
+          </div>
+
+          <div class="example">
+            <h3>Adjacente (+)</h3>
+            <p class="adjacent-first">Primeiro elemento</p>
+            <p class="adjacent-second">Parágrafo adjacente selecionado com +</p>
+            <p>Parágrafo não adjacente</p>
+            <p class="note">
+              O seletor <code>.adjacent-first + p</code> seleciona apenas o
+              parágrafo imediatamente após.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO 4: ELEMENTOS ESTILIZADOS -->
+      <section class="section-elements">
+        <h2>Seção 4: Diversos Elementos Estilizados</h2>
+
+        <div class="elements-container">
+          <!-- Títulos -->
+          <article class="article-group">
+            <h3>Títulos</h3>
+            <h4>Subtítulo (H4)</h4>
+            <h5>Descrição (H5)</h5>
+          </article>
+
+          <!-- Textos -->
+          <article class="article-group">
+            <h3>Elementos de Texto</h3>
+            <p>
+              Parágrafo normal com <strong>texto em negrito</strong> e
+              <em>texto em itálico</em>.
+            </p>
+            <blockquote class="blockquote">
+              "A especificidade CSS é fundamental para entender como os estilos
+              são aplicados."
+            </blockquote>
+            <p><small>Este texto está em tamanho pequeno (small)</small></p>
+          </article>
+
+          <!-- Formulários -->
+          <article class="article-group">
+            <h3>Elementos de Formulário</h3>
+            <input
+              type="text"
+              placeholder="Campo de texto"
+              class="form-input"
+            />
+            <textarea
+              placeholder="Área de texto"
+              class="form-textarea"
+            ></textarea>
+            <button class="btn-primary">Botão Primário</button>
+            <button class="btn-secondary">Botão Secundário</button>
+          </article>
+
+          <!-- Listas -->
+          <article class="article-group">
+            <h3>Listas</h3>
+            <ul class="list-styled">
+              <li>Item da lista não-ordenada</li>
+              <li>Segundo item com <em>ênfase</em></li>
+              <li>Terceiro item</li>
+            </ul>
+            <ol class="list-styled">
+              <li>Primeiro item ordenado</li>
+              <li>Segundo item</li>
+              <li>Terceiro item</li>
+            </ol>
+          </article>
+
+          <!-- Cards -->
+          <article class="article-group">
+            <h3>Cards com Efeitos</h3>
+            <div class="card">
+              <h4>Card 1</h4>
+              <p>
+                Conteúdo do card com background e sombra. Passe o mouse para ver
+                o efeito hover.
+              </p>
+            </div>
+            <div class="card">
+              <h4>Card 2</h4>
+              <p>Outro card com transição suave e efeito visual.</p>
+            </div>
+          </article>
+
+          <!-- Tabela -->
+          <article class="article-group">
+            <h3>Tabela</h3>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Coluna 1</th>
+                  <th>Coluna 2</th>
+                  <th>Coluna 3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Dado 1</td>
+                  <td>Dado 2</td>
+                  <td>Dado 3</td>
+                </tr>
+                <tr>
+                  <td>Dado 4</td>
+                  <td>Dado 5</td>
+                  <td>Dado 6</td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Exemplos de CSS - Hierarquia e Especificidade</p>
+    </footer>
+  </body>
+</html>

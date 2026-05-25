@@ -1,0 +1,162 @@
+/* MOBILE-FIRST */
+body {
+  font-family: sans-serif;
+  margin: 0;
+  color: #333;
+}
+
+/* WCAG 1.4.3: mantém contraste de texto no cabeçalho */
+.topo {
+  background: #1a237e;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  margin: 0;
+  font-weight: 700;
+}
+
+/* WCAG 2.1.1 e 2.4.7: botão de menu acessível e focável */
+.menu-icon {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  border-radius: 4px;
+  padding: 8px 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-icon:focus-visible,
+.botao-falso:focus-visible,
+.links-desktop a:focus-visible {
+  outline: 3px solid #ffeb3b;
+  outline-offset: 2px;
+}
+
+.menu-icon img {
+  display: block;
+  width: 30px;
+  height: auto;
+}
+
+/* Menu mobile escondido por padrão */
+.links-desktop {
+  display: none;
+}
+
+.hero {
+  position: relative;
+  text-align: center;
+  background: #fff;
+}
+
+/* WCAG 1.4.3: adiciona overlay escuro para garantir contraste do título */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.2),
+    rgba(0, 0, 0, 0.6)
+  );
+}
+
+.hero img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* WCAG 1.4.3: texto claro com sombra para contraste mínimo */
+.titulo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  color: #ffffff;
+  font-size: 1.5rem;
+  margin: 0;
+  padding: 0 1rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  z-index: 1;
+}
+
+.card {
+  padding: 50px;
+  text-align: center;
+}
+
+/* WCAG 2.1.1: botão semântico com estilos equivalentes */
+.botao-falso {
+  background: #0056b3;
+  color: #ffffff;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.botao-falso:hover {
+  background: #004494;
+}
+
+.rodape {
+  padding: 20px;
+  background: #f4f4f4;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* Auxiliar para texto acessível oculto visualmente */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* WCAG 2.4.4: navegação desktop e estados de foco */
+@media (min-width: 768px) {
+  .menu-icon {
+    display: none;
+  }
+
+  .links-desktop {
+    display: flex;
+    gap: 20px;
+  }
+
+  .links-desktop a {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .links-desktop a:hover,
+  .links-desktop a:focus-visible {
+    text-decoration: underline;
+  }
+
+  .links-desktop a[aria-current="page"] {
+    font-weight: 700;
+  }
+
+  .titulo {
+    font-size: 3.5rem;
+  }
+}

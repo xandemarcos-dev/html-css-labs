@@ -1,0 +1,295 @@
+/* =========================================================
+   Tokens de design — única fonte de verdade para cor, sombra,
+   duração e raio. Qualquer valor repetido vira variável aqui.
+   ========================================================= */
+:root {
+  --color-bg: #0d0d12;
+  --color-surface: #1a1a24;
+  --color-surface-elevated: #232331;
+  --color-text: #f4f4f6;
+  --color-text-muted: #c4c4cf;
+  --color-accent: #6ea8fe;
+
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --duration-fast: 200ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-flip: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Duas alturas distintas: pousado e suspenso. A diferença em
+     offset-Y e blur é o que o olho lê como "elevação". */
+  --shadow-rest: 0 2px 6px rgb(0 0 0 / 0.30);
+  --shadow-lift: 0 22px 40px -8px rgb(0 0 0 / 0.55);
+
+  --tilt-angle: 10deg;
+  --zoom-scale: 1.05;
+}
+
+/* =========================================================
+   Reset enxuto
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at 20% 0%, #1f1f2e 0%, transparent 60%),
+    radial-gradient(circle at 80% 100%, #1a2540 0%, transparent 55%),
+    var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* =========================================================
+   Layout da página
+   ========================================================= */
+.page {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 1.5rem 1rem 4rem;
+}
+
+.page__header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.page__title {
+  font-size: clamp(1.75rem, 4vw + 1rem, 2.75rem);
+  letter-spacing: -0.02em;
+}
+
+.page__subtitle {
+  margin-top: 0.75rem;
+  color: var(--color-text-muted);
+  max-width: 52ch;
+  margin-inline: auto;
+}
+
+/* =========================================================
+   Galeria — grid mobile-first, expande no desktop
+   ========================================================= */
+.gallery__list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .gallery__list {
+    gap: 2rem;
+  }
+}
+
+/* =========================================================
+   Cartão base — superfície, sombra e transição
+   ========================================================= */
+.gallery__card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-rest);
+  overflow: hidden;
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.gallery__card-figure {
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery__card-media {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.gallery__card-caption {
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.gallery__card-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.gallery__card-hint {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* Anel de foco unificado: visível, com contraste, sem outline duplicado.
+   :focus-visible cobre teclado; mouse não dispara em estados não-acionáveis. */
+.gallery__card:focus {
+  outline: none;
+}
+
+.gallery__card:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   Tarefa 1 — Zoom
+   ---------------------------------------------------------
+   Só transform: scale() na imagem. Animar width/height aqui
+   recalcularia o grid e empurraria os vizinhos (reflow).
+   transform roda na compositor thread — sem reflow, sem repaint.
+   overflow: hidden no cartão ancora o crop.
+   ========================================================= */
+.gallery__card--zoom .gallery__card-media {
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.gallery__card--zoom:hover .gallery__card-media,
+.gallery__card--zoom:focus-visible .gallery__card-media {
+  transform: scale(var(--zoom-scale));
+}
+
+/* =========================================================
+   Tarefa 2 — Inclinação 3D + elevação
+   ---------------------------------------------------------
+   perspective no próprio cartão dá profundidade ao rotateY.
+   will-change só nos estados ativos para não manter uma camada
+   de composição permanente (custo de memória de GPU).
+   ========================================================= */
+.gallery__card--tilt {
+  perspective: 1000px;
+  cursor: default;
+}
+
+.gallery__card--tilt:hover,
+.gallery__card--tilt:focus-visible {
+  transform: rotateY(var(--tilt-angle)) scale(var(--zoom-scale));
+  box-shadow: var(--shadow-lift);
+  will-change: transform;
+}
+
+/* =========================================================
+   Tarefa 3 — Flip 3D
+   ---------------------------------------------------------
+   perspective fica no .gallery__card (pai externo); aplicá-la
+   no elemento que gira faria a perspectiva girar junto e o
+   efeito 3D desapareceria. preserve-3d no inner mantém as
+   duas faces no mesmo espaço 3D.
+   ========================================================= */
+.gallery__card--flip {
+  perspective: 1200px;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  /* aspect-ratio aqui garante que a face de trás (absolute)
+     herde altura real — sem isso o cartão colapsa. */
+  aspect-ratio: 3 / 2.35;
+}
+
+.gallery__card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--duration-slow) var(--ease-flip);
+  /* translateZ(0) força promoção a camada e reduz serrilhado nas
+     bordas durante a rotação na maioria dos navegadores. */
+  transform: translateZ(0);
+}
+
+.gallery__card--flipped .gallery__card-inner {
+  transform: rotateY(180deg);
+}
+
+.gallery__card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-rest);
+  overflow: hidden;
+  /* Sem isto, a face do verso aparece espelhada por trás da
+     frente em meio à rotação. */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.gallery__card-face--back {
+  background: var(--color-surface-elevated);
+  transform: rotateY(180deg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.gallery__card-title--back {
+  color: var(--color-accent);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* =========================================================
+   Lista de definição — semântica real para par chave/valor
+   ========================================================= */
+.gallery__card-details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 1rem;
+  row-gap: 0.5rem;
+}
+
+.gallery__card-details-term {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  align-self: center;
+}
+
+.gallery__card-details-value {
+  font-size: 0.95rem;
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* =========================================================
+   Reduced motion — override de acessibilidade.
+   Único contexto onde !important é aceitável: precisa vencer
+   declarações pontuais em qualquer cartão e em qualquer estado.
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

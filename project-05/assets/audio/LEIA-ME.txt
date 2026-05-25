@@ -1,0 +1,13 @@
+Trilha sonora do projeto.
+
+Coloque aqui o arquivo de música de fundo:
+
+    trilha-guarapuava.mp3
+
+O index.html já referencia este caminho:
+    assets/audio/trilha-guarapuava.mp3
+
+Assim que o arquivo estiver nesta pasta, o player da seção
+"Música da página" funcionará.
+
+(Este LEIA-ME.txt pode ser apagado.)

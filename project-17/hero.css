@@ -1,0 +1,339 @@
+/* =========================================
+   RESET
+   ========================================= */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+picture,
+video,
+svg {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+/* =========================================
+   ROOT — variáveis globais
+   ========================================= */
+:root {
+    /* Cores */
+    --color-bg: #0a0e1a;
+    --color-surface: rgba(255, 255, 255, 0.06);
+    --color-border: rgba(255, 255, 255, 0.12);
+    --color-text: #f5f7fb;
+    --color-text-muted: rgba(245, 247, 251, 0.78);
+    --color-accent: #7c5cff;
+    --color-accent-soft: #a78bfa;
+    --color-primary: #ffffff;
+    --color-primary-text: #0a0e1a;
+
+    /* Espaçamentos (rem) */
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2.5rem;
+    --space-2xl: 4rem;
+
+    /* Bordas */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.25rem;
+    --radius-pill: 999px;
+
+    /* Tipografia */
+    --font-base: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --leading-tight: 1.1;
+    --leading-normal: 1.6;
+
+    /* Transições */
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: 200ms var(--ease);
+    --transition-base: 320ms var(--ease);
+}
+
+/* =========================================
+   BODY
+   ========================================= */
+body {
+    font-family: var(--font-base);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: var(--leading-normal);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   HERO — seção principal com viewport units
+   ========================================= */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: clamp(2rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem);
+    overflow: hidden;
+    isolation: isolate;
+
+    background-image:
+        linear-gradient(
+            135deg,
+            rgba(10, 14, 26, 0.85) 0%,
+            rgba(20, 18, 48, 0.78) 45%,
+            rgba(10, 14, 26, 0.92) 100%
+        ),
+        url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Brilho ambiente decorativo */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -20vh;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vw;
+    height: 80vw;
+    max-width: 1100px;
+    max-height: 1100px;
+    background: radial-gradient(
+        circle,
+        rgba(124, 92, 255, 0.25) 0%,
+        transparent 60%
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* =========================================
+   HERO CONTENT
+   ========================================= */
+.hero-content {
+    max-width: 68rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 0.5rem 1.125rem;
+    font-size: clamp(0.75rem, 1.2vw, 0.875rem);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--color-accent-soft);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.hero-title {
+    font-size: clamp(2.25rem, 7vw, 5.25rem);
+    font-weight: 800;
+    line-height: var(--leading-tight);
+    letter-spacing: -0.02em;
+    max-width: 22ch;
+    color: var(--color-text);
+}
+
+.hero-title .highlight {
+    background: linear-gradient(
+        120deg,
+        var(--color-accent-soft) 0%,
+        var(--color-accent) 60%,
+        #4ec5ff 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    font-weight: 400;
+    line-height: var(--leading-normal);
+    color: var(--color-text-muted);
+    max-width: 56ch;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+.hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-top: var(--space-sm);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.95rem 2rem;
+    font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+    font-weight: 600;
+    border-radius: var(--radius-pill);
+    border: 1px solid transparent;
+    transition:
+        transform var(--transition-fast),
+        background-color var(--transition-base),
+        color var(--transition-base),
+        border-color var(--transition-base),
+        box-shadow var(--transition-base);
+    will-change: transform;
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 3px;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-primary-text);
+    box-shadow: 0 0.5rem 1.5rem rgba(255, 255, 255, 0.12);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.75rem 2rem rgba(255, 255, 255, 0.18);
+    background-color: #f0f1f5;
+}
+
+.btn-secondary {
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-2px);
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* =========================================
+   HERO STATS
+   ========================================= */
+.hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+    width: 100%;
+    max-width: 36rem;
+}
+
+.hero-stats li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.hero-stats strong {
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+.hero-stats span {
+    font-size: clamp(0.75rem, 1vw, 0.875rem);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+    .hero {
+        background-attachment: scroll;
+        padding: var(--space-xl) var(--space-lg);
+    }
+
+    .hero-btns {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        max-width: 22rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .hero-stats {
+        gap: var(--space-lg);
+    }
+}
+
+@media (min-width: 1920px) {
+    .hero-content {
+        max-width: 80rem;
+    }
+}
+
+/* Acessibilidade — reduzir movimento */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .btn:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"c:/01 - Alexandre/Pós Graduação/html-css/\")",
+      "Read(//c/01 - Alexandre/Pós Graduação/html-css/**)",
+      "Bash(git --version)",
+      "Bash(git -C \"c:/01 - Alexandre/Pós Graduação/html-css\" status)"
+    ],
+    "additionalDirectories": [
+      "c:\\01 - Alexandre\\Pós Graduação\\html-css"
+    ]
+  }
+}

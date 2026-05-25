@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidades de Medida e Cores em CSS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="page-header">
+        <h1>Guia Visual de CSS</h1>
+        <p class="subtitle">Demonstração prática de unidades de medida e formatos de cores</p>
+    </header>
+
+    <main>
+        <section class="units-section">
+            <h2>Exemplos de Unidades de Medida em CSS</h2>
+            <p class="section-intro">Cada card abaixo aplica uma unidade de medida diferente em seu <code>font-size</code>, permitindo comparar visualmente o resultado.</p>
+
+            <div class="cards-grid">
+                <article class="card">
+                    <h3>px</h3>
+                    <p class="px">Pixel — unidade absoluta fixa, usada quando se deseja um tamanho exato independente do contexto. Comum em bordas finas e ícones pequenos.</p>
+                </article>
+
+                <article class="card">
+                    <h3>pt</h3>
+                    <p class="pt">Ponto — unidade absoluta tradicional da tipografia impressa (1pt = 1/72 de polegada). Mais usada em folhas de estilo para impressão.</p>
+                </article>
+
+                <article class="card">
+                    <h3>cm</h3>
+                    <p class="cm">Centímetro — unidade absoluta física. Útil em estilos para mídia impressa, onde dimensões reais em papel importam.</p>
+                </article>
+
+                <article class="card">
+                    <h3>mm</h3>
+                    <p class="mm">Milímetro — unidade absoluta física, equivalente a 1/10 de cm. Também voltada principalmente para impressão e materiais físicos.</p>
+                </article>
+
+                <article class="card">
+                    <h3>in</h3>
+                    <p class="in">Polegada — unidade absoluta física (1in = 2,54cm). Comum em contextos de impressão, especialmente em documentos no padrão americano.</p>
+                </article>
+
+                <article class="card">
+                    <h3>em</h3>
+                    <p class="em">Em — unidade relativa ao tamanho da fonte do elemento pai. Útil para criar componentes que escalam proporcionalmente ao contexto.</p>
+                </article>
+
+                <article class="card">
+                    <h3>rem</h3>
+                    <p class="rem">Rem — unidade relativa ao tamanho da fonte do elemento raiz (html). Excelente para tipografia consistente em todo o site.</p>
+                </article>
+
+                <article class="card">
+                    <h3>%</h3>
+                    <p class="percent">Porcentagem — unidade relativa ao valor do elemento pai. Muito usada em larguras de layouts fluidos e responsivos.</p>
+                </article>
+
+                <article class="card">
+                    <h3>vw</h3>
+                    <p class="vw">Viewport width — 1vw equivale a 1% da largura da janela do navegador. Ideal para tipografia e elementos que se ajustam à tela.</p>
+                </article>
+
+                <article class="card">
+                    <h3>vh</h3>
+                    <p class="vh">Viewport height — 1vh equivale a 1% da altura da janela. Muito usado em seções de tela cheia (hero sections).</p>
+                </article>
+
+                <article class="card">
+                    <h3>vmin</h3>
+                    <p class="vmin">Vmin — equivale a 1% da menor dimensão do viewport (largura ou altura). Útil para manter proporções em diferentes orientações.</p>
+                </article>
+
+                <article class="card">
+                    <h3>vmax</h3>
+                    <p class="vmax">Vmax — equivale a 1% da maior dimensão do viewport. Útil quando se deseja escalar com base no lado mais longo da tela.</p>
+                </article>
+
+                <article class="card">
+                    <h3>ch</h3>
+                    <p class="ch">Ch — relativa à largura do caractere "0" da fonte atual. Ótima para definir larguras baseadas em quantidade de caracteres.</p>
+                </article>
+
+                <article class="card">
+                    <h3>ex</h3>
+                    <p class="ex">Ex — relativa à altura da letra "x" minúscula da fonte. Usada em ajustes tipográficos finos.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="buttons-section">
+            <h2>Formatos de Cores em CSS</h2>
+            <p class="section-intro">Cada botão demonstra um formato diferente de declaração de cor. Passe o mouse para ver o efeito hover.</p>
+
+            <div class="buttons-grid">
+                <button class="btn btn-hex">HEX</button>
+                <button class="btn btn-rgb">RGB</button>
+                <button class="btn btn-rgba">RGBA</button>
+                <button class="btn btn-hsl">HSL</button>
+                <button class="btn btn-hsla">HSLA</button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <p>Projeto educacional — Pós-Graduação HTML &amp; CSS</p>
+    </footer>
+</body>
+</html>

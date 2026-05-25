@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- ============================================================
+       IMAGEM DE COMPARTILHAMENTO (Open Graph) — 1200 x 630 px
+       Arquivo-fonte editável. Exporte para "og-image.jpg".
+  ============================================================ -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e1734"/>
+      <stop offset="1" stop-color="#080c18"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff6a2b"/>
+      <stop offset="1" stop-color="#9b6cff"/>
+    </linearGradient>
+    <radialGradient id="glowOrange" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff6a2b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff6a2b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowBlue" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#2b6cff" stop-opacity="0.50"/>
+      <stop offset="1" stop-color="#2b6cff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Fundo -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Orbes / brilhos -->
+  <circle cx="140" cy="80"  r="380" fill="url(#glowOrange)"/>
+  <circle cx="1140" cy="330" r="440" fill="url(#glowBlue)"/>
+  <circle cx="560" cy="700" r="380" fill="url(#glowViolet)"/>
+
+  <!-- Pino decorativo grande e discreto à direita -->
+  <g transform="translate(756 96) scale(7)" opacity="0.06">
+    <path d="M32 13a14 14 0 0 0-14 14c0 10 14 24 14 24s14-14 14-24a14 14 0 0 0-14-14Z" fill="#ffffff"/>
+  </g>
+
+  <!-- Linha da marca: logo + nome -->
+  <g transform="translate(90 60)">
+    <rect width="56" height="56" rx="14" fill="url(#accent)"/>
+    <path d="M28 11.4a12.25 12.25 0 0 0-12.25 12.25C15.75 32.4 28 44.6 28 44.6s12.25-12.2 12.25-20.95A12.25 12.25 0 0 0 28 11.4Z" fill="#ffffff"/>
+    <circle cx="28" cy="23.6" r="4.8" fill="url(#accent)"/>
+    <text x="76" y="36" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif"
+          font-size="26" font-weight="700" letter-spacing="3" fill="#ffffff">
+      UTFPR&#160;&#160;GUARAPUAVA
+    </text>
+  </g>
+
+  <!-- Título principal -->
+  <text x="88" y="290" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif"
+        font-size="108" font-weight="800" letter-spacing="-3" fill="#ffffff">
+    Tour Virtual
+  </text>
+  <text x="88" y="408" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif"
+        font-size="108" font-weight="800" letter-spacing="-3" fill="url(#accent)">
+    UTFPR Guarapuava
+  </text>
+
+  <!-- Subtítulo -->
+  <text x="90" y="480" font-family="'Inter','Segoe UI',Arial,sans-serif"
+        font-size="31" font-weight="400" fill="#aeb7d2">
+    Uma viagem multimídia pela cidade de Guarapuava e pela UTFPR.
+  </text>
+
+  <!-- Rodapé -->
+  <rect x="90" y="540" width="52" height="5" rx="2.5" fill="url(#accent)"/>
+  <text x="158" y="552" font-family="'Inter','Segoe UI',Arial,sans-serif"
+        font-size="24" font-weight="500" fill="#8b95b4">
+    Pós-graduação em Desenvolvimento Web
+  </text>
+</svg>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exemplos de Transições CSS</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="intro">
+        <p class="eyebrow">CSS minimalista</p>
+        <h1>Transições, bolas e transformações 2D</h1>
+        <p>
+          Passe o mouse sobre as seções para explorar efeitos de translate,
+          scale, rotate e skew com transições suaves.
+        </p>
+        <div class="intro-actions">
+          <button id="playBtn" class="play-btn" type="button">
+            Reproduzir animações
+          </button>
+        </div>
+      </header>
+
+      <section class="demo-section">
+        <div class="section-copy">
+          <h2>Linear</h2>
+          <p>Velocidade constante durante todo o percurso.</p>
+        </div>
+        <div class="lane lane-linear">
+          <div class="ball ball-linear"></div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <div class="section-copy">
+          <h2>Ease-in</h2>
+          <p>Começa devagar e acelera ao final.</p>
+        </div>
+        <div class="lane lane-ease-in">
+          <div class="ball ball-ease-in"></div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <div class="section-copy">
+          <h2>Ease-out</h2>
+          <p>Começa rápido e desacelera ao final.</p>
+        </div>
+        <div class="lane lane-ease-out">
+          <div class="ball ball-ease-out"></div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <div class="section-copy">
+          <h2>Ease-in-out</h2>
+          <p>Combina aceleração e desaceleração com suavidade.</p>
+        </div>
+        <div class="lane lane-ease-in-out">
+          <div class="ball ball-ease-in-out"></div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <div class="section-copy">
+          <h2>Cubic-bezier e delay</h2>
+          <p>
+            Uma curva personalizada com atraso para criar um efeito mais fluido.
+          </p>
+        </div>
+        <div class="lane lane-custom">
+          <div class="ball ball-custom"></div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <div class="section-copy">
+          <h2>Transform: translate</h2>
+          <p>Uma pequena movimentação lateral e vertical ao passar o mouse.</p>
+        </div>
+        <div class="transform-stage">
+          <div class="transform-card transform-translate">translate</div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <div class="section-copy">
+          <h2>Transform: scale</h2>
+          <p>O cartão cresce suavemente e fica mais destacado.</p>
+        </div>
+        <div class="transform-stage">
+          <div class="transform-card transform-scale">scale</div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <div class="section-copy">
+          <h2>Transform: rotate</h2>
+          <p>Uma rotação sutil adiciona dinamismo ao exemplo.</p>
+        </div>
+        <div class="transform-stage">
+          <div class="transform-card transform-rotate">rotate</div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <div class="section-copy">
+          <h2>Transform: skew</h2>
+          <p>O efeito inclinado cria um movimento mais gráfico e moderno.</p>
+        </div>
+        <div class="transform-stage">
+          <div class="transform-card transform-skew">skew</div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <div class="section-copy">
+          <h2>Transform 3D: perspectiva</h2>
+          <p>
+            Uma camada simples com perspectiva aplicada para dar profundidade.
+          </p>
+        </div>
+        <div class="transform-stage transform-3d-stage">
+          <div class="transform-3d-card">
+            <span>perspective</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <div class="section-copy">
+          <h2>Transform 3D: rotateY + translateZ</h2>
+          <p>Um exemplo intermediário com giro e profundidade.</p>
+        </div>
+        <div class="transform-stage transform-3d-stage">
+          <div class="transform-3d-card transform-3d-tilt">
+            <span>tilt</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <div class="section-copy">
+          <h2>Card flip 3D</h2>
+          <p>Passe o mouse sobre o card para ver o verso girando em 3D.</p>
+        </div>
+        <div class="transform-stage transform-3d-stage">
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <span>Frente</span>
+              </div>
+              <div class="flip-face flip-back">
+                <span>Verso</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const playBtn = document.getElementById("playBtn");
+      const balls = document.querySelectorAll(".ball");
+      const timers = new WeakMap();
+
+      function replayAnimations() {
+        balls.forEach((ball) => {
+          ball.classList.remove("is-active");
+          void ball.offsetWidth;
+          ball.classList.add("is-active");
+
+          const previousTimer = timers.get(ball);
+          if (previousTimer) {
+            clearTimeout(previousTimer);
+          }
+
+          const nextTimer = setTimeout(() => {
+            ball.classList.remove("is-active");
+          }, 2200);
+
+          timers.set(ball, nextTimer);
+        });
+      }
+
+      playBtn?.addEventListener("click", replayAnimations);
+    </script>
+  </body>
+</html>
